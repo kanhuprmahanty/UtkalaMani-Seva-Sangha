@@ -1,73 +1,82 @@
 # utkalamanisevasangha.org
 
-Bilingual (English / Odia) **frontend-only** website for **Utkala Mani Seva Sangha**, Khallingi, Ganjam, Odisha.
+# UtkalaMani Seva Sangha
 
-Stack: React 18 + Vite, Tailwind CSS 3, React Router 6, Framer Motion, Lucide icons, Context API for language.
-Fonts (Inter and Noto Sans Oriya) are bundled via Fontsource, so no external font requests are needed.
+### Empowering Lives • Supporting Communities • Building a Better Tomorrow
 
-## Quick start
+A modern, responsive and bilingual NGO website developed for **UtkalaMani Seva Sangha**, dedicated to social welfare and community development through education, food assistance, women empowerment, orphan support and elderly care.
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # production build in /dist
-npm run preview    # serve the production build locally
-npm run check:i18n # verify English and Odia dictionaries match
-```
+## 🌐 Project Overview
 
-Requires Node.js 18 or newer.
+UtkalaMani Seva Sangha is a community-focused digital platform designed to showcase the organization's mission, social initiatives, ongoing activities and humanitarian services. The website provides an accessible experience for visitors in both English and Odia.
 
-## Deploy (no code changes needed)
+## ✨ Key Features
 
-**Vercel:** import the repo, framework preset *Vite*. `vercel.json` already handles SPA routing.
-**Netlify:** build command `npm run build`, publish directory `dist`. `netlify.toml` and `public/_redirects` handle SPA routing.
+- **Bilingual Interface:** English and Odia language support.
+- **Responsive Design:** Optimized for desktop, tablet and mobile devices.
+- **Modern UI/UX:** Clean, professional and user-friendly interface.
+- **About Us:** Organization profile, vision, mission and objectives.
+- **Our Initiatives:** Education, food distribution, women empowerment, orphan care and elderly welfare.
+- **Gallery:** Showcase of social activities and community initiatives.
+- **Contact Section:** Easy access to organizational contact information.
+- **Accessible Navigation:** Simple and intuitive website navigation.
 
-## Where to edit things
+## 🤝 Social Welfare Initiatives
 
-| What | File |
+| Initiative | Objective |
 |---|---|
-| WhatsApp number, email, phone, social links, UPI ID, payee name, QR image, organisation details, impact figures | `src/config/siteConfig.js` |
-| All English text | `src/translations/en.js` |
-| All Odia text (keep the same structure) | `src/translations/or.js` |
-| Campaigns (targets, raised, status, category) | `src/data/campaigns.js` |
-| Photographs (one central registry) | `src/data/images.js` |
-| Gallery items / events / stories | `src/data/gallery.js`, `events.js`, `stories.js` |
-| Logos | `src/assets/logos/logo-english.png`, `logo-odia.png` |
-| Colours | `tailwind.config.js` |
+| Education Support | Promoting education and learning opportunities |
+| Food Distribution | Supporting underprivileged communities |
+| Women Empowerment | Encouraging independence and equal opportunities |
+| Orphan Care | Supporting orphaned and vulnerable children |
+| Elderly Welfare | Promoting care, dignity and well-being for senior citizens |
 
-After changing either translation file run `npm run check:i18n`.
+## 🛠️ Technology Stack
 
-### Replace placeholders before going live
+- **Frontend:** React.js
+- **Language:** JavaScript (ES6+)
+- **Styling:** CSS3
+- **Build Tool:** Vite
+- **Icons:** Lucide React
+- **Version Control:** Git & GitHub
 
-- `whatsappNumber` is `REPLACE_WITH_OFFICIAL_NUMBER`. Use international format without `+`, e.g. `919090807060`.
-- `payment.upiId`, `payment.payeeName` and `payment.qrImage`: add the verified UPI ID and QR. Put the QR image in `src/assets/images/upi-qr.png`, then in `siteConfig.js` add `import upiQr from '../assets/images/upi-qr.png'` and set `qrImage: upiQr`. The red "placeholder" warning disappears automatically once the UPI ID is real and a QR is set.
-- Social media URLs: replace the `REPLACE_WITH_...` values.
-- `organisation.*`: add registration number, year, legal status and tax status only when verified. Nothing is invented; unset values show "To be updated".
-- Replace demonstration campaign amounts, impact figures, stories, events and stock photographs with real ones. They are labelled as demonstration content on the site.
-- Have a native Odia speaker proofread `or.js`, and a legal professional review the Privacy Policy and Terms.
+## 🎨 Design Philosophy
 
-### Images
+The website follows a minimal, professional and trustworthy visual identity.
 
-Initial photographs are hotlinked royalty-free Pexels images listed in `src/data/images.js`. If one fails to load, a neutral placeholder is shown. To use your own photos, import them from `src/assets/images/` and use them in `images.js`; nothing else needs to change.
+- Deep Navy Blue – Trust and professionalism.
+- Forest Green – Growth and social responsibility.
+- White – Simplicity and clarity.
+- Soft Blue – Accessibility and visual comfort.
+- Subtle Saffron – Warmth and positivity.
 
-## Frontend-only: what needs a backend later
+## 📱 Responsive Compatibility
 
-This project deliberately has no backend. These features are demonstrations only:
+Designed to provide a consistent browsing experience across:
 
-- **Payment processing and verification**: the QR and UPI details are placeholders. The site never confirms a payment or issues a tax receipt.
-- **Donor records**: the donation form validates in the browser and shows a *demo* reference number. Nothing is sent or stored. No donor data is written to browser storage.
-- **Volunteer applications** and **contact messages**: validated and acknowledged in the browser only. Email delivery needs a backend or form service.
-- **Campaign management**: campaign data is static. A demo donation only raises a campaign's progress *in memory* so you can see a campaign auto-complete and lose its Donate button; this resets on reload.
+- Desktop and laptop screens
+- Tablets
+- Android and iOS smartphones
 
-Only the chosen language is stored in `localStorage` (`umss-lang`). A session flag (`umss-intro-seen`) prevents the intro loader from repeating.
+## 🎯 Project Objectives
 
-## Project structure
+- Establish a professional online identity for UtkalaMani Seva Sangha.
+- Increase awareness of social welfare activities.
+- Present the organization's mission and initiatives.
+- Make information accessible to both English and Odia-speaking visitors.
+- Encourage community participation and social responsibility.
 
-```
-src/
-  assets/logos|images|icons   components/{common,home,campaigns,donation,volunteer,programmes,forms}
-  pages/                      context/ (Language, Campaign)
-  translations/ (en, or)      data/   config/   hooks/   utils/
-scripts/check-i18n.mjs
-```
-# UtkalaMani-Seva-Sangha
+## 👨‍💻 Developer
+
+**Kanhu Prasad Mahanty**
+
+Full Stack Java Developer | MCA Graduate
+
+- GitHub: [@kanhuprmahanty](https://github.com/kanhuprmahanty)
+- LinkedIn: [Kanhu Prasad Mahanty](https://www.linkedin.com/in/kanhu-prasad-mahanty/)
+
+---
+
+**UtkalaMani Seva Sangha** — Together for Humanity, Together for a Better Tomorrow.
+
+*Built with dedication to community service and social impact.*
