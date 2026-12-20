@@ -105,8 +105,7 @@ function DesktopItem({ item, open, onOpen, onClose, pathname, t }) {
                   end={c.end ?? true}
                   onClick={onClose}
                   className={({ isActive }) =>
-                    `block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                      isActive ? 'bg-mist text-navy' : 'text-ink hover:bg-mist hover:text-navy'
+                    `block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${isActive ? 'bg-mist text-navy' : 'text-ink hover:bg-mist hover:text-navy'
                     }`
                   }
                 >
@@ -121,15 +120,18 @@ function DesktopItem({ item, open, onOpen, onClose, pathname, t }) {
   )
 }
 
+
 function MobileDrawer({ open, onClose, pathname, t }) {
   const [expanded, setExpanded] = useState(null)
 
   useEffect(() => {
-    if (!open) return undefined
-    const prev = document.body.style.overflow
+    if (!open) return
+
+    const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+
     return () => {
-      document.body.style.overflow = prev
+      document.body.style.overflow = previousOverflow
     }
   }, [open])
 
@@ -137,36 +139,54 @@ function MobileDrawer({ open, onClose, pathname, t }) {
     <AnimatePresence>
       {open && (
         <>
+          {/* Background overlay */}
           <motion.div
-            key="overlay"
-            className="fixed inset-0 z-50 bg-navy-dark/50 xl:hidden"
+            key="mobile-overlay"
+            className="fixed inset-0 z-[90] bg-navy-dark/60 xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
             aria-hidden="true"
           />
+
+          {/* Mobile navigation drawer */}
           <motion.aside
-            key="drawer"
+            key="mobile-drawer"
             role="dialog"
             aria-modal="true"
             aria-label={t('nav.primary')}
-            className="fixed inset-y-0 right-0 z-[60] flex w-[88%] max-w-sm flex-col bg-white shadow-lift xl:hidden"
+            className="fixed inset-y-0 right-0 z-[100] flex h-[100dvh] w-[88%] max-w-sm flex-col overflow-hidden bg-white shadow-2xl xl:hidden"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.25 }}
           >
-            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
+
+            {/* Drawer Header */}
+            <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
               <Logo className="h-12 w-12" />
-              <button type="button" onClick={onClose} aria-label={t('nav.close')} className="grid h-11 w-11 place-items-center rounded-lg text-navy hover:bg-mist">
-                <X className="h-6 w-6" aria-hidden="true" />
+
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t('nav.close')}
+                className="grid h-11 w-11 place-items-center rounded-lg text-navy hover:bg-mist"
+              >
+                <X className="h-6 w-6" />
               </button>
             </div>
-            <nav aria-label={t('nav.primary')} className="flex-1 overflow-y-auto px-3 py-3">
+
+            {/* Navigation Links */}
+            <nav
+              aria-label={t('nav.primary')}
+              className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-4 py-4"
+            >
               <ul className="space-y-1">
+
                 {NAV_ITEMS.map((item) => {
                   const active = isPathActive(pathname, item)
+
                   if (!item.children) {
                     return (
                       <li key={item.id}>
@@ -174,25 +194,43 @@ function MobileDrawer({ open, onClose, pathname, t }) {
                           to={item.to}
                           end={item.end}
                           onClick={onClose}
-                          className={`flex min-h-[48px] items-center rounded-lg px-3 text-base font-medium ${active ? 'bg-mist text-navy' : 'text-ink hover:bg-mist'}`}
+                          className={`flex min-h-[48px] items-center rounded-lg px-4 text-base font-medium transition-colors ${active
+                              ? 'bg-mist text-navy'
+                              : 'text-ink hover:bg-mist hover:text-navy'
+                            }`}
                         >
                           {t(item.label)}
                         </NavLink>
                       </li>
                     )
                   }
+
                   const isOpen = expanded === item.id
+
                   return (
-                    <li key={item.id}>
+                    <li key={item.id} className="w-full">
+
+                      {/* Expandable menu */}
                       <button
                         type="button"
                         aria-expanded={isOpen}
-                        onClick={() => setExpanded(isOpen ? null : item.id)}
-                        className={`flex min-h-[48px] w-full items-center justify-between rounded-lg px-3 text-left text-base font-medium ${active ? 'bg-mist text-navy' : 'text-ink hover:bg-mist'}`}
+                        onClick={() =>
+                          setExpanded(isOpen ? null : item.id)
+                        }
+                        className={`flex min-h-[48px] w-full items-center justify-between rounded-lg px-4 text-left text-base font-medium transition-colors ${active
+                            ? 'bg-mist text-navy'
+                            : 'text-ink hover:bg-mist hover:text-navy'
+                          }`}
                       >
-                        {t(item.label)}
-                        <ChevronDown className={`h-5 w-5 transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                        <span>{t(item.label)}</span>
+
+                        <ChevronDown
+                          className={`h-5 w-5 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+                            }`}
+                        />
                       </button>
+
+                      {/* Submenu */}
                       <AnimatePresence initial={false}>
                         {isOpen && (
                           <motion.ul
@@ -200,42 +238,58 @@ function MobileDrawer({ open, onClose, pathname, t }) {
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
                             transition={{ duration: 0.2 }}
-                            className="overflow-hidden border-l-2 border-forest/30 pl-3 ml-4"
+                            className="ml-4 mt-1 overflow-hidden border-l-2 border-forest/30 pl-3"
                           >
-                            {item.children.map((c) => (
-                              <li key={c.to}>
+                            {item.children.map((child) => (
+                              <li key={child.to}>
                                 <NavLink
-                                  to={c.to}
-                                  end={c.end ?? true}
+                                  to={child.to}
+                                  end={child.end ?? true}
                                   onClick={onClose}
                                   className={({ isActive }) =>
-                                    `flex min-h-[44px] items-center rounded-lg px-3 text-[15px] ${isActive ? 'font-semibold text-navy' : 'text-ink hover:text-navy'}`
+                                    `flex min-h-[44px] items-center rounded-lg px-3 text-[15px] transition-colors ${isActive
+                                      ? 'bg-mist font-semibold text-navy'
+                                      : 'text-ink hover:bg-mist hover:text-navy'
+                                    }`
                                   }
                                 >
-                                  {t(c.label)}
+                                  {t(child.label)}
                                 </NavLink>
                               </li>
                             ))}
                           </motion.ul>
                         )}
                       </AnimatePresence>
+
                     </li>
                   )
                 })}
+
               </ul>
             </nav>
-            <div className="space-y-3 border-t border-slate-100 p-4">
+
+            {/* Fixed Bottom Actions */}
+            <div className="shrink-0 space-y-3 border-t border-slate-200 bg-white p-4">
+
               <LanguageSwitcher className="w-full justify-center [&>button]:flex-1" />
-              <Link to="/donate" onClick={onClose} className="btn-green w-full">
+
+              <Link
+                to="/donate"
+                onClick={onClose}
+                className="btn-green flex min-h-[50px] w-full items-center justify-center rounded-lg text-base font-semibold"
+              >
                 {t('nav.donate')}
               </Link>
+
             </div>
+
           </motion.aside>
         </>
       )}
     </AnimatePresence>
   )
 }
+
 
 export default function Navbar() {
   const { t } = useLanguage()
